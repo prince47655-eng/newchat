@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARCHITECT.AI | Precision Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-primary-fixed-variant": "#930100", "surface-tint": "#c00100", "tertiary-fixed": "#d7e2ff", background: "#fff8f6", "on-tertiary-fixed-variant": "#004491", "surface-dim": "#f8d1cb", "on-secondary-container": "#5c0000", "on-tertiary-container": "#fefcff", "on-surface-variant": "#603e39", "primary-container": "#eb0000", "surface-container-low": "#fff0ee", "surface-variant": "#ffdad4", "inverse-primary": "#ffb4a8", "primary-fixed": "#ffdad4", "secondary-fixed": "#ffdad4", "on-secondary-fixed-variant": "#930100", error: "#ba1a1a", "surface-bright": "#fff8f6", "on-surface": "#2b1613", "secondary-fixed-dim": "#ffb4a8", "tertiary-fixed-dim": "#acc7ff", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#410000", "error-container": "#ffdad6", "tertiary-container": "#0071e8", "on-error": "#ffffff", "secondary-container": "#ff5541", "inverse-on-surface": "#ffedea", "surface-container-high": "#ffe2dd", "primary-fixed-dim": "#ffb4a8", tertiary: "#0059ba", "on-primary-container": "#fffbff", "inverse-surface": "#422a27", "on-tertiary": "#ffffff", "surface-container-highest": "#ffdad4", surface: "#fff8f6", "on-secondary": "#ffffff", "on-primary": "#ffffff", "outline-variant": "#ebbbb4", secondary: "#b72114", primary: "#bc0100", "on-tertiary-fixed": "#001a40", outline: "#956d67", "surface-container": "#ffe9e6", "on-error-container": "#93000a", "on-secondary-fixed": "#410000", "on-background": "#2b1613"}, fontFamily: {headline: ["Space Grotesk"], body: ["Inter"], label: ["Inter"], display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.15) 0%, transparent 70%);
+        }
+        .selection-theme::selection {
+            background-color: #00f0ff;
+            color: #002022;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .floating-element-slow {
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        @keyframes drawLine {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-draw {
+            stroke-dasharray: 1000;
+            animation: drawLine 4s ease-out forwards;
+        }
+
+        .parallax-container {
+            perspective: 1200px;
+        }
+        .parallax-layer {
+            transition: transform 0.2s cubic-bezier(0.1, 0, 0, 1);
+        }
+
+        /* Technical Data Grid Effects */
+        .data-point {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00f0ff;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes dataPulse {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.5); opacity: 0.6; }
+            100% { transform: scale(0.5); opacity: 0; }
+        }
+        .animate-data-pulse {
+            animation: dataPulse 4s infinite;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+        }
+
+        /* Pulse reacting to center model */
+        .model-reaction-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 50%;
+            animation: reactionPulse 6s infinite;
+            pointer-events: none;
+        }
+        @keyframes reactionPulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+        }
+    </style>
+<style>
+
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .perspective-lg {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+    
+
+                                        @keyframes draw { to { stroke-dashoffset: 0; } }
+                                    
+
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .moving-grid {
+            position: absolute;
+            inset: -100% 0;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: grid-move 30s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .wireframe-element {
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.15;
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.2));
+        }
+    
+
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+        }
+        .glow-primary {
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.25);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* 3D Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @keyframes slow-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-slow-spin {
+            animation: slow-rotate 20s linear infinite;
+        }
+        .cube-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .perspective-text {
+            transform: perspective(1000px) rotateY(-15deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection-theme overflow-x-hidden">
+<!-- Complex Technical Background Layer -->
+<canvas id="bg-canvas"></canvas>
+<div class="fixed inset-0 pointer-events-none -z-20 overflow-hidden">
+<!-- Center Reaction Pulses -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40">
+<div class="model-reaction-pulse" style="animation-delay: 0s;"></div>
+<div class="model-reaction-pulse" style="animation-delay: 2s;"></div>
+<div class="model-reaction-pulse" style="animation-delay: 4s;"></div>
+</div>
+<!-- Scattered Data Points -->
+<div class="absolute top-[20%] left-[10%] data-point animate-data-pulse" style="animation-delay: 1s"></div>
+<div class="absolute top-[40%] right-[15%] data-point animate-data-pulse" style="animation-delay: 2.5s"></div>
+<div class="absolute bottom-[30%] left-[20%] data-point animate-data-pulse" style="animation-delay: 0.5s"></div>
+<div class="absolute bottom-[10%] right-[30%] data-point animate-data-pulse" style="animation-delay: 3.2s"></div>
+<!-- Rotating CAD Pattern -->
+<svg class="absolute -top-40 -right-40 w-[600px] h-[600px] opacity-[0.05] animate-[spin_120s_linear_infinite]" viewbox="0 0 200 200">
+<circle cx="100" cy="100" fill="none" r="95" stroke="currentColor" stroke-dasharray="4 4" stroke-width="0.3"></circle>
+<rect fill="none" height="120" stroke="currentColor" stroke-width="0.3" width="120" x="40" y="40"></rect>
+<path d="M0,100 L200,100 M100,0 L100,200" stroke="currentColor" stroke-width="0.3"></path>
+</svg>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl flex justify-between items-center px-8 h-20 w-full max-w-full shadow-sm border-b border-outline-variant/10">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-bold tracking-tighter text-primary-fixed-dim italic font-headline">ARCHITECT.AI</span>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 font-headline tracking-tight" href="#">Services</a>
+<a class="text-secondary hover:text-primary-fixed-dim transition-colors font-headline tracking-tight" href="#">Portfolio</a>
+<a class="text-secondary hover:text-primary-fixed-dim transition-colors font-headline tracking-tight" href="#">Process</a>
+<a class="text-secondary hover:text-primary-fixed-dim transition-colors font-headline tracking-tight" href="#">About</a>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-headline font-bold tracking-tight scale-100 active:scale-95 transition-all hover:shadow-[0_4px_12px_rgba(0,240,255,0.3)]">
+            Get Started
+        </button>
+</nav>
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-4 top-24 bottom-24 w-16 rounded-2xl bg-surface-container/80 backdrop-blur-2xl flex-col items-center py-8 gap-8 shadow-lg z-40 border border-outline-variant/20">
+<div class="flex flex-col items-center gap-1 bg-primary-container text-on-primary-container p-2 rounded-xl hover:translate-x-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-headline uppercase tracking-widest text-[8px] font-bold">Dash</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-secondary hover:text-primary-fixed-dim hover:bg-primary-container/10 p-2 rounded-xl hover:translate-x-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-headline uppercase tracking-widest text-[8px] font-bold">CAD</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-secondary hover:text-primary-fixed-dim hover:bg-primary-container/10 p-2 rounded-xl hover:translate-x-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="3d_rotation">3d_rotation</span>
+<span class="font-headline uppercase tracking-widest text-[8px] font-bold">Render</span>
+</div>
+<div class="mt-auto flex flex-col items-center gap-1 text-secondary hover:text-primary-fixed-dim hover:bg-primary-container/10 p-2 rounded-xl hover:translate-x-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-headline uppercase tracking-widest text-[8px] font-bold">Set</span>
+</div>
+</aside>
+<main class="relative min-h-screen blueprint-grid">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 px-8 md:px-32 parallax-container" id="hero-section">
+<div class="absolute inset-0 hero-glow -z-10 opacity-30"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+<!-- Content -->
+<div class="z-10 parallax-layer" id="hero-content">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant/30 mb-6">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim animate-pulse"></span>
+<span class="text-xs font-label uppercase tracking-widest text-primary-fixed-dim font-bold">Next-Gen CAD Visualization</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-headline font-bold leading-tight tracking-tighter text-on-surface mb-8">
+                        Precision <br/> <span class="text-primary-fixed-dim italic">Engineered.</span>
+</h1>
+<p class="text-lg md:text-xl text-secondary max-w-xl mb-12 leading-relaxed font-body">
+                        Merging architectural intuition with computational power. We transform complex data into hyper-fidelity 3D environments that you can touch, rotate, and refine in real-time.
+                    </p>
+<div class="flex flex-wrap gap-6">
+<button class="px-8 py-4 bg-primary-container text-on-primary-container font-headline font-bold rounded-lg flex items-center gap-3 hover:shadow-[0_8px_24px_rgba(0,240,255,0.4)] transition-all">
+                            Start Your Project
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-4 border border-outline-variant text-on-surface font-headline font-bold rounded-lg bg-white/50 backdrop-blur-sm hover:bg-surface-container transition-all">
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<!-- 3D Model Placeholder -->
+<div class="relative group h-[500px] flex items-center justify-center parallax-layer" id="hero-3d">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-container/20 to-transparent rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+<div class="relative w-full aspect-square max-w-lg transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+<svg class="absolute inset-0 w-full h-full -z-10 opacity-20" viewbox="0 0 100 100">
+<path class="animate-draw" d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="currentColor" stroke-width="0.2"></path>
+<path class="animate-draw" d="M10,10 L50,50 L90,10" fill="none" stroke="currentColor" stroke-width="0.2"></path>
+</svg>
+<img alt="High-end 3D architectural wireframe model" class="w-full h-full object-cover rounded-3xl mix-blend-multiply opacity-90 drop-shadow-2xl floating-element" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi7YDCHPzjjuEuI5bCcTJ8m6v9VWnjYLIDj33u3tHZY4texLOcDpQVoPUfoxLxGgFaNXVbl6ctpsfL06s3FxFCOarol6yR8Equ5Hmo8plF4lHoJz1O8o87q-wgNVwSZ7y6NqpEGNXA6OohhlePEOZWBWX7SbxdY_GZ0IkVc6pNWAYUHOg1Qo8CYNI-A_shudg3BQAPH3k64wPCYW2UmjUJxczUqzmZAXKB3rb5NJma5KPlAPbAHCinB5HOMDqf6u15Fk4QlLRxJI0"/>
+<div class="absolute top-4 left-4 w-4 h-4 border border-primary-fixed-dim/40"></div>
+<div class="absolute bottom-4 right-4 w-4 h-4 border border-primary-fixed-dim/40"></div>
+<div class="absolute -top-12 -right-12 text-[10px] font-label text-primary-fixed-dim font-bold opacity-60 uppercase space-y-1">
+<p id="coord-x">COORD_X: 42.0982</p>
+<p id="coord-y">COORD_Y: 12.4491</p>
+<p>ROT_VEC: [0.12, 0.99, 0.04]</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Bento Grid -->
+<section class="py-32 px-8 md:px-32 relative">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+<div>
+<h2 class="text-4xl font-headline font-bold text-on-surface mb-4">Core Ecosystem</h2>
+<p class="text-secondary font-body max-w-md">Specialized design services at the intersection of architecture and industrial engineering.</p>
+</div>
+<div class="hidden md:block h-px bg-outline-variant/30 flex-grow mx-12"></div>
+<div class="text-right">
+<span class="text-5xl font-headline font-light text-outline-variant">01 — 04</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="md:col-span-2 group relative overflow-hidden bg-surface-container-low rounded-lg p-8 border border-outline-variant/30 hover:shadow-xl hover:border-primary-fixed-dim/30 transition-all duration-500">
+<div class="relative z-10 flex flex-col h-full">
+<span class="material-symbols-outlined text-primary-fixed-dim mb-6 text-4xl" data-icon="architecture">architecture</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Parametric Architecture</h3>
+<p class="text-secondary font-body mb-8 max-w-md leading-relaxed">Algorithmic design structures that optimize for spatial efficiency and structural integrity.</p>
+<div class="mt-auto">
+<a class="inline-flex items-center gap-2 text-primary-fixed-dim font-headline font-bold uppercase text-xs tracking-widest group-hover:gap-4 transition-all" href="#">
+                                Explore Methodology <span class="material-symbols-outlined text-sm">east</span>
+</a>
+</div>
+</div>
+<img alt="Architecture" class="absolute right-0 top-0 h-full w-1/2 object-cover opacity-5 group-hover:opacity-10 transition-opacity grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcYO6burgC0zx2VaihNT-K5lCoU1lqap451eXZxlETVe15erdrEPMq6jwo1pQFPTBJWySoz6Atc5HoUrfncZPyl1qytKoCxYH_pYPf9Xt7urXvEjxqbNhKvDTaB1I6bmcinT9vR1B9qHcIQAqZLMB-p_k5Wd7VRz2IjYDYDaPD5vWlqdyldLjhvdRVvt9_Y9YBMFEVxlFNZASihN_AedXwUOZ4ZHt2qbx-C2yzXwn__0zYP9wvrVCknEG9RybKliNZMqTsmj6n33I"/>
+</div>
+<!-- Card 2 -->
+<div class="group relative overflow-hidden bg-surface-container-low rounded-lg p-8 border border-outline-variant/30 hover:shadow-xl hover:border-primary-fixed-dim/30 transition-all duration-500">
+<span class="material-symbols-outlined text-primary-fixed-dim mb-6 text-4xl" data-icon="3d_rotation">3d_rotation</span>
+<h3 class="text-2xl font-headline font-bold mb-4">V-Ray Rendering</h3>
+<p class="text-secondary font-body mb-8 leading-relaxed">Photorealistic visualization for luxury developments and high-end prototypes.</p>
+<a class="inline-flex items-center gap-2 text-primary-fixed-dim font-headline font-bold uppercase text-xs tracking-widest group-hover:gap-4 transition-all" href="#">
+                        View Gallery <span class="material-symbols-outlined text-sm">east</span>
+</a>
+</div>
+<!-- Card 3 -->
+<div class="group relative overflow-hidden bg-surface-container-low rounded-lg p-8 border border-outline-variant/30 hover:shadow-xl hover:border-primary-fixed-dim/30 transition-all duration-500">
+<span class="material-symbols-outlined text-primary-fixed-dim mb-6 text-4xl" data-icon="precision_manufacturing">precision_manufacturing</span>
+<h3 class="text-2xl font-headline font-bold mb-4">CAD Engineering</h3>
+<p class="text-secondary font-body mb-8 leading-relaxed">Technical drafting with sub-millimeter precision for manufacturing-ready components.</p>
+<a class="inline-flex items-center gap-2 text-primary-fixed-dim font-headline font-bold uppercase text-xs tracking-widest group-hover:gap-4 transition-all" href="#">
+                        Tech Specs <span class="material-symbols-outlined text-sm">east</span>
+</a>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-2 group relative overflow-hidden bg-surface-container-low rounded-lg p-8 border border-outline-variant/30 hover:shadow-xl hover:border-primary-fixed-dim/30 transition-all duration-500">
+<div class="flex flex-col md:flex-row gap-8 items-center h-full">
+<div class="flex-1">
+<span class="material-symbols-outlined text-primary-fixed-dim mb-6 text-4xl" data-icon="rocket_launch">rocket_launch</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Generative Design</h3>
+<p class="text-secondary font-body leading-relaxed">AI-driven design explorations that push the boundaries of traditional aesthetic constraints.</p>
+</div>
+<div class="w-full md:w-64 h-40 bg-surface-container-highest/30 rounded-lg border border-outline-variant/20 flex items-center justify-center">
+<div class="w-full h-full flex items-center justify-center p-4">
+<div class="w-full h-2 bg-outline-variant/30 rounded-full relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-2/3 bg-primary-fixed-dim animate-[pulse_2s_infinite]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-24 bg-surface-container-lowest relative border-y border-outline-variant/10">
+<div class="px-8 md:px-32 grid grid-cols-2 md:grid-cols-4 gap-12">
+<div class="text-center group">
+<p class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-2 transition-transform group-hover:scale-110">500+</p>
+<p class="text-xs font-headline uppercase tracking-widest text-primary-fixed-dim font-bold">Projects Completed</p>
+</div>
+<div class="text-center group">
+<p class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-2 transition-transform group-hover:scale-110">0.01mm</p>
+<p class="text-xs font-headline uppercase tracking-widest text-primary-fixed-dim font-bold">Precision Mesh</p>
+</div>
+<div class="text-center group">
+<p class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-2 transition-transform group-hover:scale-110">24/7</p>
+<p class="text-xs font-headline uppercase tracking-widest text-primary-fixed-dim font-bold">Render Pipeline</p>
+</div>
+<div class="text-center group">
+<p class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-2 transition-transform group-hover:scale-110">98%</p>
+<p class="text-xs font-headline uppercase tracking-widest text-primary-fixed-dim font-bold">Client Retention</p>
+</div>
+</div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section id="services">
+
+<!-- Floating Abstract Elements - Background Layer -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden select-none">
+<div class="absolute top-1/4 -right-20 w-96 h-96 animate-float opacity-20 border-2 border-primary-container rounded-full perspective-lg flex items-center justify-center">
+<div class="w-80 h-80 border border-primary/40 rounded-full animate-spin-slow"></div>
+<div class="absolute w-64 h-64 border border-primary/60 rounded-full animate-spin-slow" style="animation-direction: reverse;"></div>
+</div>
+<div class="absolute top-[40%] -left-32 w-80 h-80 animate-float-delayed opacity-10">
+<svg class="w-full h-full text-primary fill-none stroke-current stroke-[0.5]" viewbox="0 0 100 100">
+<rect class="animate-spin-slow" height="80" style="transform-origin: center;" width="80" x="10" y="10"></rect>
+<circle class="animate-pulse-slow" cx="50" cy="50" r="30"></circle>
+</svg>
+</div>
+</div>
+<!-- Hero Header -->
+<header class="relative max-w-7xl mx-auto px-8 mb-24 z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary/20 mb-6">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-headline uppercase tracking-[0.2em] text-primary font-bold">Expert Engineering Solutions</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tighter text-on-surface max-w-4xl leading-[1.1]">
+                Precision Built for the <span class="text-primary italic">Next Era.</span>
+</h1>
+<p class="mt-8 font-body text-lg text-secondary max-w-2xl leading-relaxed">
+                Elevate your architectural vision with our suite of advanced digital tools. From conceptual 3D modeling to production-ready technical drafting.
+            </p>
+</header>
+<!-- Services Zig-Zag Sections -->
+<div class="space-y-40 px-8 max-w-7xl mx-auto relative z-10">
+<!-- Service 01: 3D Modeling -->
+<section class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 group relative">
+<!-- Decorative 3D Cube Icon -->
+<div class="absolute -top-12 -left-12 w-24 h-24 hidden lg:block animate-float opacity-40">
+<svg class="w-full h-full text-primary stroke-current stroke-1" fill="none" viewbox="0 0 24 24">
+<path d="M12 2L2 7V17L12 22L22 17V7L12 2Z"></path>
+<path d="M2 7L12 12L22 7"></path>
+<path d="M12 12V22"></path>
+</svg>
+</div>
+<div class="flex-1 order-2 lg:order-1">
+<div class="flex items-center gap-4 mb-4">
+<span class="text-primary font-headline text-2xl font-bold opacity-40">01</span>
+<div class="h-px w-12 bg-primary/20"></div>
+</div>
+<h2 class="font-headline text-4xl font-bold text-on-surface mb-6">Advanced 3D Modeling</h2>
+<p class="text-secondary font-body leading-relaxed mb-8">
+                        We transform concepts into geometrically precise digital assets. Our modeling process prioritizes mesh topology and parametric accuracy, ensuring seamless integration into any architectural workflow or BIM environment.
+                    </p>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+<li class="flex items-center gap-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Parametric Geometry
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            BIM-Ready Assets
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Topology Optimization
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            NURBS Modeling
+                        </li>
+</ul>
+<button class="group/btn relative px-8 py-4 bg-white border border-outline rounded-xl overflow-hidden transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5">
+<div class="relative z-10 flex items-center gap-3 text-on-surface font-headline font-semibold">
+                            Get a Quote <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-1 text-primary">arrow_forward</span>
+</div>
+</button>
+</div>
+<div class="flex-1 order-1 lg:order-2 w-full relative">
+<!-- Floating Nodes UI Element -->
+<div class="absolute -top-6 -right-6 w-20 h-20 bg-white shadow-xl rounded-xl border border-outline flex items-center justify-center animate-float z-20">
+<span class="material-symbols-outlined text-primary text-3xl animate-pulse-slow">polyline</span>
+</div>
+<div class="relative aspect-square rounded-2xl bg-white overflow-hidden shadow-2xl border border-outline group-hover:border-primary/20 transition-all">
+<img alt="Technical 3D model of an architectural structure" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-pl14fKQcKDwwyrbr_N0FFp19s8HaZiWU9UuOHEy4dQabuzMh7xUpUCHZIKYvJtUwmMJe5hmcTV33uYsTS9-FKyr6bGpcNG0CLcsFPyXIcNBaankPfOBwWeV8cS9Vcu3R7aJEpZY58D-1oHW92il3RgbBVWf-RS718jhJFvIU4KDk8boJneb-2-zOV0zVHjQU1z2dJ52K5jiNN9VeFZK8oBV9Ao_bfljvoxj5JI4zhgZpjUTkIxq8PC7UQWAosyM_1aC44x7ALuQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/40 to-transparent"></div>
+<div class="absolute bottom-8 left-8 p-4 bg-white/90 backdrop-blur-xl rounded-lg border border-outline shadow-lg">
+<span class="material-symbols-outlined text-primary block mb-2" data-weight="fill">view_in_ar</span>
+<div class="text-[10px] font-headline text-secondary uppercase tracking-widest font-bold">Accuracy</div>
+<div class="text-xl font-headline font-bold text-on-surface">±0.001mm</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service 02: Photorealistic Rendering -->
+<section class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 relative">
+<!-- Floating Light Element -->
+<div class="absolute top-1/2 -left-20 w-32 h-32 hidden lg:block animate-float-delayed opacity-30 z-0">
+<div class="w-full h-full rounded-full bg-gradient-to-br from-primary-container to-transparent blur-2xl"></div>
+</div>
+<div class="flex-1 w-full relative">
+<div class="relative aspect-video rounded-2xl bg-white overflow-hidden shadow-2xl border border-outline group">
+<img alt="Photorealistic architectural visualization" class="w-full h-full object-cover transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqabIXynOhNZ-OtT6IL_hhOcUcaJs1_JHK82lZIzTItfjoxj_tYXYfoLLOmacDmMxG2KIH9cuwynU3I4T18FgQ8JY-CQn9Mpu92yjmM_Tt7g6-r4Dvw14RvFLo7GcvE0PCEiEgr44So8qUfO9wYl8iM3-q-zX-yHoP-Fxf-0a_A3TuIxSI8ItCfHMBYYwPPGSyGLqbPcbrIEGMqqt-VXHqtuAIsrtbl8KaPx1AuAZURfEz7jlZ8Rd7lDNIor8IMu0DATs0kUOb8YE"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent"></div>
+<div class="absolute top-8 right-8">
+<div class="px-4 py-2 bg-tertiary-container border border-on-tertiary-container/10 text-on-tertiary-container rounded-full font-headline font-bold text-xs uppercase tracking-tighter flex items-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-sm animate-spin-slow">wb_sunny</span> Cinematic Raytracing
+                            </div>
+</div>
+</div>
+<!-- Technical 3D Crosshair Floating -->
+<div class="absolute -bottom-8 -right-8 w-24 h-24 hidden lg:flex items-center justify-center animate-float pointer-events-none">
+<div class="absolute w-full h-0.5 bg-primary/20 rotate-45"></div>
+<div class="absolute w-full h-0.5 bg-primary/20 -rotate-45"></div>
+<div class="w-12 h-12 border-2 border-primary/40 rounded-full animate-pulse-slow"></div>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-4 mb-4">
+<span class="text-primary font-headline text-2xl font-bold opacity-40">02</span>
+<div class="h-px w-12 bg-primary/20"></div>
+</div>
+<h2 class="font-headline text-4xl font-bold text-on-surface mb-6">Photorealistic Rendering</h2>
+<p class="text-secondary font-body leading-relaxed mb-8">
+                        Visualizing the unbuilt. We use industry-leading ray-tracing engines to simulate light, material physics, and atmospheric conditions with extreme fidelity. Our renders don't just show space; they sell the experience.
+                    </p>
+<div class="space-y-4 mb-10">
+<div class="p-4 bg-white rounded-xl border border-outline border-l-4 border-l-primary shadow-sm hover:translate-x-1 transition-transform">
+<h4 class="text-on-surface font-headline font-bold text-sm mb-1">Global Illumination</h4>
+<p class="text-xs text-secondary leading-relaxed">Advanced photon mapping for realistic interior light distribution.</p>
+</div>
+<div class="p-4 bg-white rounded-xl border border-outline border-l-4 border-l-primary shadow-sm hover:translate-x-1 transition-transform">
+<h4 class="text-on-surface font-headline font-bold text-sm mb-1">PBR Materials</h4>
+<p class="text-xs text-secondary leading-relaxed">Physically Based Rendering surfaces that react naturally to light environments.</p>
+</div>
+</div>
+<button class="group/btn relative px-8 py-4 bg-on-surface rounded-xl overflow-hidden transition-all hover:bg-slate-800 shadow-lg">
+<div class="relative z-10 flex items-center gap-3 text-white font-headline font-semibold">
+                            Request Visuals <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-1">palette</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Service 03: Technical Drafting -->
+<section class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 group relative">
+<!-- Abstract Technical Lines -->
+<div class="absolute bottom-0 right-0 w-64 h-64 hidden lg:block opacity-10 pointer-events-none">
+<div class="absolute inset-0 border-r border-b border-primary"></div>
+<div class="absolute inset-4 border-r border-b border-primary"></div>
+<div class="absolute inset-8 border-r border-b border-primary animate-pulse-slow"></div>
+</div>
+<div class="flex-1 order-2 lg:order-1">
+<div class="flex items-center gap-4 mb-4">
+<span class="text-primary font-headline text-2xl font-bold opacity-40">03</span>
+<div class="h-px w-12 bg-primary/20"></div>
+</div>
+<h2 class="font-headline text-4xl font-bold text-on-surface mb-6">Technical Drafting &amp; CAD</h2>
+<p class="text-secondary font-body leading-relaxed mb-8">
+                        The bedrock of construction. We deliver meticulously detailed technical drawings, blueprints, and assembly instructions that comply with international engineering standards and local building codes.
+                    </p>
+<div class="grid grid-cols-2 gap-8 mb-10">
+<div>
+<div class="text-3xl font-headline font-bold text-primary mb-1">2D/3D</div>
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold">Drafting Support</div>
+</div>
+<div>
+<div class="text-3xl font-headline font-bold text-primary mb-1">ISO</div>
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold">Compliant Standards</div>
+</div>
+</div>
+<button class="bg-primary text-white px-10 py-4 rounded-xl font-headline font-bold text-sm hover:shadow-xl hover:shadow-primary/30 transition-all scale-100 hover:scale-105">
+                        Get a Quote
+                    </button>
+</div>
+<div class="flex-1 order-1 lg:order-2 w-full relative">
+<!-- Floating Caliper/Ruler icon -->
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 w-16 h-16 bg-white border border-outline rounded-full shadow-lg flex items-center justify-center animate-float z-20">
+<span class="material-symbols-outlined text-primary text-2xl">straighten</span>
+</div>
+<div class="relative bg-white border border-outline p-2 rounded-2xl shadow-2xl group overflow-hidden">
+<div class="bg-slate-50 rounded-xl p-8 border border-outline relative overflow-hidden">
+<!-- SVG Blueprint Simulation with Animation -->
+<div class="absolute inset-0 opacity-15 pointer-events-none">
+<svg class="w-full h-full" viewbox="0 0 400 300">
+<path class="animate-pulse-slow" d="M50 50 L350 50 L350 250 L50 250 Z" fill="none" stroke="#009DA8" stroke-width="1"></path>
+<path d="M100 50 L100 250 M200 50 L200 250 M300 50 L300 250" fill="none" stroke="#009DA8" stroke-dasharray="4" stroke-width="0.5"></path>
+<circle cx="200" cy="150" fill="none" r="80" stroke="#009DA8" stroke-dasharray="200" stroke-width="1" style="stroke-dashoffset: 200; animation: draw 5s infinite alternate;"></circle>
+<style>
+                                        @keyframes draw { to { stroke-dashoffset: 0; } }
+                                    </style>
+</svg>
+</div>
+<div class="relative space-y-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary animate-pulse">architecture</span>
+<div class="text-right">
+<div class="text-[10px] font-headline text-secondary uppercase font-bold">Project Code</div>
+<div class="text-sm font-headline font-bold text-on-surface">ARC-99-B</div>
+</div>
+</div>
+<div class="h-24 flex items-end gap-1">
+<div class="flex-1 bg-primary/20 h-1/2 rounded-t-sm transition-all duration-1000 group-hover:h-3/4"></div>
+<div class="flex-1 bg-primary/40 h-3/4 rounded-t-sm transition-all duration-1000 group-hover:h-1/2"></div>
+<div class="flex-1 bg-primary/20 h-1/4 rounded-t-sm transition-all duration-1000 group-hover:h-full"></div>
+<div class="flex-1 bg-primary/60 h-full rounded-t-sm transition-all duration-1000 group-hover:h-1/4"></div>
+<div class="flex-1 bg-primary/20 h-1/3 rounded-t-sm transition-all duration-1000 group-hover:h-2/3"></div>
+</div>
+<div class="pt-4 border-t border-outline flex gap-4 overflow-hidden">
+<div class="shrink-0 w-12 h-12 rounded bg-white border border-outline hover:border-primary transition-colors cursor-pointer"></div>
+<div class="shrink-0 w-12 h-12 rounded bg-white border border-outline hover:border-primary transition-colors cursor-pointer"></div>
+<div class="shrink-0 w-12 h-12 rounded bg-white border border-outline hover:border-primary transition-colors cursor-pointer"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+</section>
+
+<!-- PORTFOLIO SECTION -->
+<section id="portfolio">
+
+<!-- Animated Background Elements -->
+<div class="moving-grid"></div>
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] animate-pulse"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+<!-- Floating Wireframe Decors -->
+<div class="wireframe-element absolute top-40 right-[10%] w-32 h-32 animate-float">
+<svg class="w-full h-full text-primary fill-none stroke-current stroke-1" viewbox="0 0 100 100">
+<path d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z"></path>
+<path d="M50 10 L50 90 M10 30 L90 70 M10 70 L90 30"></path>
+<circle cx="50" cy="50" r="40" stroke-dasharray="4 4"></circle>
+</svg>
+</div>
+<div class="wireframe-element absolute top-[60%] left-[5%] w-48 h-48 animate-spin-slow opacity-10">
+<svg class="w-full h-full text-primary fill-none stroke-current stroke-[0.5]" viewbox="0 0 100 100">
+<rect height="80" width="80" x="10" y="10"></rect>
+<rect height="50" width="50" x="25" y="25"></rect>
+<line x1="10" x2="25" y1="10" y2="25"></line>
+<line x1="90" x2="75" y1="10" y2="25"></line>
+<line x1="10" x2="25" y1="90" y2="75"></line>
+<line x1="90" x2="75" y1="90" y2="75"></line>
+</svg>
+</div>
+<div class="wireframe-element absolute bottom-[20%] right-[15%] w-40 h-40 animate-float-slow">
+<svg class="w-full h-full text-primary fill-none stroke-current stroke-[0.8]" viewbox="0 0 100 100">
+<circle cx="50" cy="50" r="30"></circle>
+<ellipse cx="50" cy="50" rx="45" ry="15" transform="rotate(45 50 50)"></ellipse>
+<ellipse cx="50" cy="50" rx="45" ry="15" transform="rotate(-45 50 50)"></ellipse>
+</svg>
+</div>
+<!-- Header Section -->
+<header class="max-w-7xl mx-auto mb-16 relative z-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="relative">
+<span class="text-primary font-headline font-bold tracking-[0.3em] text-xs uppercase mb-4 block">Engineered Precision</span>
+<h1 class="text-5xl md:text-7xl font-headline font-bold text-on-surface tracking-tighter leading-none mb-6">
+                    Project <span class="text-primary">Gallery</span>
+</h1>
+<p class="text-on-surface-variant max-w-xl text-lg leading-relaxed font-body">
+                    Exploring the intersection of structural integrity and aesthetic form through advanced parametric modeling and CAD engineering.
+                </p>
+</div>
+<!-- Category Filters -->
+<div class="flex flex-wrap gap-3 relative z-20">
+<button class="px-5 py-2 rounded-full border-2 border-primary text-on-primary bg-primary text-sm font-bold transition-all hover:shadow-lg">All Sectors</button>
+<button class="px-5 py-2 rounded-full border border-outline text-on-surface-variant hover:border-primary hover:text-primary text-sm font-bold transition-all bg-white">Architecture</button>
+<button class="px-5 py-2 rounded-full border border-outline text-on-surface-variant hover:border-primary hover:text-primary text-sm font-bold transition-all bg-white">Product Design</button>
+<button class="px-5 py-2 rounded-full border border-outline text-on-surface-variant hover:border-primary hover:text-primary text-sm font-bold transition-all bg-white">Engineering</button>
+</div>
+</div>
+</header>
+<!-- Bento Portfolio Grid -->
+<section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 relative z-10">
+<!-- Featured Card (Large) -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl aspect-[16/9]">
+<img alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern skyscraper architectural CAD render with glass facade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCGtkFL0zNd21LngBkZa9Gugm630Ynhz1sqo1a_tkEe6hVBRn6CAMhym4ixhxsoGUtpkSL2v5VeClj-2TVk2-fPUZtrkBeINw074JZx3sgQSAyyZcRtE4Q9d1oRv5ssmyyRLq1722YWAI8PWeNQsL2rHXeaxHOdccyzWJqK7GD0tCGoCDAv6HQZzYrl2CbOD20o0QXzoz2oifHqtoojjL0tK3Ch1mEzSmBVOvFlV2UmyAYdhcaoxNt_wcRRBUUWuGl-KLUprJPGew"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+<div class="flex items-center gap-2 mb-3">
+<span class="px-3 py-1 bg-primary text-white text-[10px] uppercase tracking-widest font-bold rounded">Architecture</span>
+<span class="text-white/80 text-[10px] uppercase tracking-widest font-bold">Concept 2024</span>
+</div>
+<h3 class="text-3xl font-headline font-bold text-white mb-2">The Vertex Spire</h3>
+<p class="text-white/70 max-w-lg mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                    A high-density commercial development featuring complex parametric glass structures and optimized structural skeletons.
+                </p>
+<div class="flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+<div class="flex items-center gap-1 text-xs text-white/60"><span class="material-symbols-outlined text-sm" data-icon="token">token</span> Revit</div>
+<div class="flex items-center gap-1 text-xs text-white/60"><span class="material-symbols-outlined text-sm" data-icon="view_in_ar">view_in_ar</span> Rhino 3D</div>
+<div class="flex items-center gap-1 text-xs text-white/60"><span class="material-symbols-outlined text-sm" data-icon="architecture">architecture</span> AutoCAD</div>
+</div>
+</div>
+</div>
+<!-- Side Card 1 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+<img alt="" class="w-full h-64 object-cover opacity-90 group-hover:opacity-100 transition-all" data-alt="Industrial robot arm technical CAD drawing detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAefmPTaWHL_20TOPezUBXXwA0OGj37pCnDtHjG8Q7mkZqgtlv4jP0CTCiXjUvd0NF99V3x-pPFvYJhs2ekjThFra2HdeYYVq4vIKJSbDbUYL6jiql9FBL5S1IzHeETuXrSYsAzVADWDtcA39fFa-mbh0TeR_Y3G48YnOSvGexZHpJoBhuJcwuDtIrBhCg6ZiGlMAZD0-6RALcygr-GEAUjMDrNlyEOPxz_hpHvuylKdanNkW4HosXNSsLjTQfMnCVShWIDJuzbxKM"/>
+<div class="p-6">
+<div class="text-primary text-[10px] uppercase tracking-widest mb-2 font-bold">Engineering</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">Kinetic Assembly Node</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4 group-hover:line-clamp-none transition-all">
+                    Precision mechanical component for high-speed automated assembly lines.
+                </p>
+<div class="flex gap-3">
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">SolidWorks</span>
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">CATIA</span>
+</div>
+</div>
+</div>
+<!-- Row 2 Card 1 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+<img alt="" class="w-full h-64 object-cover opacity-90 group-hover:opacity-100 transition-all" data-alt="Futuristic product design concept 3D render" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVVRvyyqCSoSD9CIC6lhIwr3ZXSHp3g8Sq80Ztq6_LFdER7Gs9icpxbImpfRbBINsLDxqMvlGlMZ65jcRSqxFZqBuNsyk3pjvwz7rBmTZnVChw5mUkd_azb_Wnk00tUF6XZ_2yFqC7lXyaYeSB2sDfVkL2KGgxmzo9Eq9sXSZlQQ3ofCkaTV0j8NP3eaoW-A7y2mNhSVcs6okZe0sRPlp1myf_pez5bPLOq6FD-QzSaocwNMPWJ6W3f0FSpRSr1TX97mIK0BAX1Z4"/>
+<div class="p-6">
+<div class="text-primary text-[10px] uppercase tracking-widest mb-2 font-bold">Product Design</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">Aero-Core Shell</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4 group-hover:line-clamp-none transition-all">
+                    Ultra-lightweight aerodynamic housing for next-gen mobility solutions.
+                </p>
+<div class="flex gap-3">
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">Keyshot</span>
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">Fusion 360</span>
+</div>
+</div>
+</div>
+<!-- Row 2 Card 2 (Wide) -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+<div class="flex flex-col md:flex-row h-full">
+<div class="md:w-1/2 overflow-hidden">
+<img alt="" class="h-full w-full object-cover opacity-90 group-hover:opacity-100 transition-transform duration-700 group-hover:scale-105" data-alt="Urban bridge engineering diagram and structure" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPimIYSbo8cZBDWkjn2xLIgROoNVO-NUedTCWbgXp2IKZYjDOEMwq6L5QooJk_LvnY0HPdaZeLZSuo9HectAyMxiOJBpkiNcTzk9mebxh2c3IA7k9ZZ_gk9aInYvUNWwnTrJVj06q2z-FjDwBQEVxWlsbUYq7j8JPtJo-BD2NJ380Dgb28F9qkOtWGKxpXENdQXewHkrh2iwovVlJPdaNufhjFxkivrmJZTnLOvoxPn2cFNb9i7F9XEUGX7Aec0f3W1gL3P6YwvC0"/>
+</div>
+<div class="md:w-1/2 p-8 flex flex-col justify-center">
+<div class="text-primary text-[10px] uppercase tracking-widest mb-3 font-bold">Urban Infrastructure</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface mb-3">Neo-Truss Connector</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                        Redefining urban connectivity with a modular pedestrian bridge system optimized for rapid deployment and minimal environmental footprint.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">Grasshopper</span>
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">ANSYS</span>
+</div>
+<a class="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-wider group/link" href="#">
+                        View Case Study 
+                        <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Row 3 Card 1 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+<img alt="" class="w-full h-64 object-cover opacity-90 group-hover:opacity-100 transition-all" data-alt="Medical device 3D mechanical model" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtsfZJGxIKeBxTBq2Ta71BdwuGSOmB6EzwKOxc_EWWaBmRbJhL9dKvJ4mfeyDivEQNmd7CepW_yk2qEmx91Rbi5erf_EabZDxjjTP07fXA5b3KDJKqEorKdjK2ZyOAn650iEX8XmAnPRq-7YhKEiJVpvWIRnkMzR5zz5bukOW40Y4eWZRbv5vDdCwlNq4U3bhDLFx4fu6uBk5iU6wo9fh-5ce_FzG8ga1SR-f2V-dgOOFSZGK6OeHPDPjJnaIFIsNLvnmfdmfD-UM"/>
+<div class="p-6">
+<div class="text-primary text-[10px] uppercase tracking-widest mb-2 font-bold">Biotech Design</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">Pulse-Gen Housing</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4 group-hover:line-clamp-none transition-all">
+                    Ergonomic medical imaging hardware with integrated heat dissipation channels.
+                </p>
+<div class="flex gap-3">
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">PTC Creo</span>
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">SolidEdge</span>
+</div>
+</div>
+</div>
+<!-- Row 3 Card 2 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+<img alt="" class="w-full h-64 object-cover opacity-90 group-hover:opacity-100 transition-all" data-alt="Luxury residential floor plan 3D visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmmlxN1gcfcJ0oS9SLQHz7MMhnw-_oOGQKtbULpr62jsy8kM-2mkoII5HTRwWdh17j3v65pfBWG7nGhF-4rgdV3IokW62o5fZLNoiLhhK0czBU0akY9I0A4SEHSftfk227B-LShRjoRnAksRmt3hd7aVh9dtWjMjSW-j-wnf0bHLOALIGwIA_QuJMXQU0Xe54Hp6LIQjbTMXJL4SLqY-8r9s3csmlGItIk4WD8NWJmmJP-2ZjRkzqnS1xOzyGBH4q0Wha5FUqAbtE"/>
+<div class="p-6">
+<div class="text-primary text-[10px] uppercase tracking-widest mb-2 font-bold">Residential</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">The Atrium House</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4 group-hover:line-clamp-none transition-all">
+                    Smart residential planning focused on natural light optimization and flow.
+                </p>
+<div class="flex gap-3">
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">Sketchup</span>
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">V-Ray</span>
+</div>
+</div>
+</div>
+<!-- Row 3 Card 3 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-white border border-outline shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+<img alt="" class="w-full h-64 object-cover opacity-90 group-hover:opacity-100 transition-all" data-alt="Technical CAD wireframe of a futuristic vehicle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUu3ghJm55gsyiXibqrvQfG-MgdJ2KzhsxIKBkjc8un1Xpc16xYBy5oIwi_Yp2QqQj7CQb8tuUIYx52Ajj8Xq-myHLkFy9_dyY3DAlUGzkSdYXpTnYf3b8okhyVSeoNS83HI5ErD2wk_BjdwhEXk4VxmRK8WsWfrG3eKGCJY2XBvOdxei7TB27p9yL-uUnh-Bo6ikqBiX_02i6uBzuqjPSLDlRal-lBEjzUTqVVwczFGq5MV1EoEt4HeE86ONOoRN7x8ycVXhjHUU"/>
+<div class="p-6">
+<div class="text-primary text-[10px] uppercase tracking-widest mb-2 font-bold">Automotive</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">E-Chassis v4</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4 group-hover:line-clamp-none transition-all">
+                    Next-gen electric vehicle platform with integrated battery protection.
+                </p>
+<div class="flex gap-3">
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">Siemens NX</span>
+<span class="text-[10px] px-2 py-1 rounded bg-surface-container text-on-surface-variant font-bold border border-outline/50">Inventor</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-7xl mx-auto mt-32 relative z-10">
+<div class="bg-surface-container rounded-3xl p-12 text-center border border-outline shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<!-- Parallax Wireframe in CTA -->
+<div class="absolute -right-20 -bottom-20 w-64 h-64 opacity-10 group-hover:rotate-12 transition-transform duration-1000">
+<svg class="w-full h-full text-primary fill-none stroke-current stroke-2" viewbox="0 0 100 100">
+<circle cx="50" cy="50" r="40"></circle>
+<path d="M50 10 L50 90 M10 50 L90 50"></path>
+</svg>
+</div>
+<h2 class="text-4xl font-headline font-bold text-on-surface mb-6 relative z-10">Ready to blueprint your vision?</h2>
+<p class="text-on-surface-variant mb-10 max-w-2xl mx-auto font-medium relative z-10">
+                Whether it's a structural masterpiece or a precision-engineered product, our CAD experts are ready to bring your technical requirements to life.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+<button class="bg-primary text-white px-10 py-4 rounded-xl font-bold transition-all hover:scale-105 hover:shadow-[0_10px_30px_rgba(0,240,255,0.3)]">Start New Design</button>
+<button class="bg-white text-on-surface border border-outline px-10 py-4 rounded-xl font-bold transition-all hover:bg-surface-container-highest hover:border-primary/50">Consult with Lead Architect</button>
+</div>
+</div>
+</section>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+
+<!-- 3D Decorative Elements -->
+<div class="absolute -top-20 -right-20 w-[600px] h-[600px] pointer-events-none opacity-20">
+<div class="relative w-full h-full animate-slow-spin">
+<svg class="w-full h-full stroke-primary fill-none stroke-[0.5]" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="100" r="80" stroke-dasharray="1 4"></circle>
+<circle cx="100" cy="100" r="60" stroke-dasharray="10 10"></circle>
+<path d="M100 20 L100 180 M20 100 L180 100"></path>
+</svg>
+</div>
+</div>
+<!-- Background Accents -->
+<div class="absolute top-1/4 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+<div class="absolute bottom-1/4 left-1/4 w-[300px] h-[300px] bg-primary/10 blur-[100px] rounded-full -z-10"></div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 relative z-10">
+<!-- Left Side: Contact Form -->
+<div class="lg:col-span-7">
+<div class="mb-12 relative">
+<!-- Floating 3D Component -->
+<div class="absolute -left-16 top-0 hidden xl:block animate-float">
+<div class="w-12 h-12 bg-white/80 backdrop-blur border border-primary/20 rounded-lg shadow-xl flex items-center justify-center rotate-12">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="deployed_code">deployed_code</span>
+</div>
+</div>
+<span class="text-primary font-headline tracking-[0.3em] text-xs uppercase mb-4 block font-bold">Inquiry Interface</span>
+<h1 class="text-5xl md:text-7xl font-headline font-bold text-on-surface tracking-tighter mb-6 leading-[0.9]">
+                    Start Your <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-600">Blueprint.</span>
+</h1>
+<p class="text-on-surface-variant max-w-md text-lg font-light leading-relaxed">
+                    Precision-engineered design services for visionaries. Describe your project parameters below to initiate the technical consultation.
+                </p>
+</div>
+<form class="space-y-8 glass-panel p-8 md:p-12 rounded-xl shadow-xl relative overflow-hidden group">
+<!-- Decorative scan line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent -translate-y-full group-hover:translate-y-[600px] transition-transform duration-[3s] ease-in-out pointer-events-none"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group/input">
+<label class="block text-[10px] uppercase tracking-widest text-outline mb-3 font-headline font-bold">Identifier / Name</label>
+<input class="w-full bg-surface-container-low/50 border-b border-outline-variant py-3 px-4 rounded-t-lg focus:border-primary focus:ring-0 transition-all text-on-surface placeholder:text-outline/40" placeholder="John Doe" type="text"/>
+</div>
+<div class="group/input">
+<label class="block text-[10px] uppercase tracking-widest text-outline mb-3 font-headline font-bold">Secure Channel / Email</label>
+<input class="w-full bg-surface-container-low/50 border-b border-outline-variant py-3 px-4 rounded-t-lg focus:border-primary focus:ring-0 transition-all text-on-surface placeholder:text-outline/40" placeholder="client@nexus.ai" type="email"/>
+</div>
+</div>
+<div class="group/input">
+<label class="block text-[10px] uppercase tracking-widest text-outline mb-3 font-headline font-bold">Service Protocol</label>
+<select class="w-full bg-surface-container-low/50 border-b border-outline-variant py-3 px-4 rounded-t-lg focus:border-primary focus:ring-0 transition-all text-on-surface appearance-none">
+<option>Architectural Visualization</option>
+<option>Precision CAD Drafting</option>
+<option>3D Prototype Modeling</option>
+<option>Industrial Engineering</option>
+</select>
+</div>
+<div class="group/input">
+<label class="block text-[10px] uppercase tracking-widest text-outline mb-3 font-headline font-bold">Project Scope / Details</label>
+<textarea class="w-full bg-surface-container-low/50 border-b border-outline-variant py-3 px-4 rounded-t-lg focus:border-primary focus:ring-0 transition-all text-on-surface placeholder:text-outline/40 resize-none" placeholder="Detail the technical requirements and scale of your architectural project..." rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[10px] uppercase tracking-widest text-outline font-headline font-bold">System Ready</span>
+</div>
+<button class="group relative overflow-hidden bg-on-surface text-white px-10 py-4 rounded-lg font-headline font-bold uppercase tracking-widest text-xs transition-all hover:bg-primary hover:text-on-primary hover:scale-[1.02] active:scale-95" type="button">
+<span class="relative z-10 flex items-center gap-2">
+                            Transmit Inquiry
+                            <span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Right Side: Contact Info & Meta -->
+<div class="lg:col-span-5 flex flex-col justify-center gap-12">
+<!-- Information Cards -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Location -->
+<div class="group p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+<div class="flex items-start gap-6 relative z-10">
+<div class="w-12 h-12 bg-primary/10 flex items-center justify-center rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h3 class="font-headline text-xs tracking-widest uppercase text-primary mb-2 font-bold">Central Hub</h3>
+<p class="text-on-surface font-medium">888 Silicon Plaza, Tech District<br/>San Francisco, CA 94105</p>
+</div>
+</div>
+</div>
+<!-- Direct Line -->
+<div class="group p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-300">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 bg-primary/10 flex items-center justify-center rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h3 class="font-headline text-xs tracking-widest uppercase text-primary mb-2 font-bold">Direct Terminal</h3>
+<p class="text-on-surface font-medium">+1 (555) 010-2442<br/>ops@architect.ai</p>
+</div>
+</div>
+</div>
+<!-- Availability -->
+<div class="group p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-300">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 bg-primary/10 flex items-center justify-center rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<h3 class="font-headline text-xs tracking-widest uppercase text-primary mb-2 font-bold">Operation Hours</h3>
+<p class="text-on-surface font-medium">Mon — Fri: 09:00 - 18:00 PST<br/>Global Support: 24/7 Priority</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Matrix -->
+<div class="space-y-6">
+<h3 class="font-headline text-[10px] tracking-[0.4em] uppercase text-outline px-2 font-bold">Network Nodes</h3>
+<div class="flex gap-4">
+<a class="w-14 h-14 bg-white border border-outline-variant/30 flex items-center justify-center rounded-xl text-outline hover:text-primary hover:border-primary hover:scale-110 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined text-3xl" data-icon="language">language</span>
+</a>
+<a class="w-14 h-14 bg-white border border-outline-variant/30 flex items-center justify-center rounded-xl text-outline hover:text-primary hover:border-primary hover:scale-110 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined text-3xl" data-icon="animation">animation</span>
+</a>
+<a class="w-14 h-14 bg-white border border-outline-variant/30 flex items-center justify-center rounded-xl text-outline hover:text-primary hover:border-primary hover:scale-110 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined text-3xl" data-icon="cloud_done">cloud_done</span>
+</a>
+<a class="w-14 h-14 bg-white border border-outline-variant/30 flex items-center justify-center rounded-xl text-outline hover:text-primary hover:border-primary hover:scale-110 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined text-3xl" data-icon="share">share</span>
+</a>
+</div>
+</div>
+<!-- Technical Map/Visual with 3D Globe Effect -->
+<div class="relative h-48 w-full rounded-xl overflow-hidden bg-surface-container border border-outline-variant/30 group">
+<!-- Rotating Wireframe Globe Overlay -->
+<div class="absolute inset-0 z-10 flex items-center justify-center opacity-30 pointer-events-none group-hover:opacity-60 transition-opacity duration-700">
+<div class="w-64 h-64 border border-primary/40 rounded-full animate-slow-spin flex items-center justify-center">
+<div class="w-full h-px bg-primary/20 rotate-45"></div>
+<div class="w-full h-px bg-primary/20 -rotate-45"></div>
+<div class="w-px h-full bg-primary/20"></div>
+<div class="w-px h-full bg-primary/20 rotate-90"></div>
+</div>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100" data-alt="Technical circuit board and digital map interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkem9h3P2TGOP-x8AGQotwBJ47qZXhXd3MYZMwzS7h96eNrx5Z50MWEJLPHKtAwdZp_IxV-7VTlb9xmpzL8q5S_WQqCddsuM0hhVf4NuK3avPmGqEPqYhSjq5-IaZFHbGGq35Vl9Ml247vrWoZmWyBQ7QpEBf_9R9H4j5UDPBodVQy-SPAPUQuEcJDg9SY7BcvtqiJMip6ue6Nm600E6bMqlCEYzPJqGfSPgl2vRaThgU9jj9OzlRaWNk8An2XF4ynWigvQlTow4s"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-3 bg-white/90 backdrop-blur-sm py-1.5 px-3 rounded-full border border-primary/20 shadow-sm z-20">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-primary text-[10px]" data-icon="satellite_alt">satellite_alt</span>
+</div>
+<span class="text-[10px] font-headline font-bold tracking-widest text-on-surface">SATELLITE SYNC ACTIVE</span>
+</div>
+</div>
+</div>
+</div>
+
+</section>
+
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-outline-variant/20 bg-white flex flex-col md:flex-row justify-between items-center px-12 gap-8 relative z-10">
+<div class="flex flex-col gap-2">
+<span class="font-headline text-primary-fixed-dim font-bold text-lg tracking-tighter italic">ARCHITECT.AI</span>
+<p class="font-body text-xs tracking-tight text-secondary">© 2024 DIGITAL ARCHITECT. ENGINEERED PRECISION.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-secondary hover:text-on-surface transition-colors text-xs font-body tracking-tight uppercase font-semibold" href="#">Privacy</a>
+<a class="text-secondary hover:text-on-surface transition-colors text-xs font-body tracking-tight uppercase font-semibold" href="#">Terms</a>
+<a class="text-secondary hover:text-on-surface transition-colors text-xs font-body tracking-tight uppercase font-semibold" href="#">Contact</a>
+<a class="text-secondary hover:text-on-surface transition-colors text-xs font-body tracking-tight uppercase font-semibold" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-secondary text-sm">share</span>
+</a>
+<a class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-secondary text-sm">language</span>
+</a>
+</div>
+</footer>
+<script>
+        // Complex Technical Grid Canvas
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw connecting lines (Grid-like connection)
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.05)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 200) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw particles
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.15)';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        draw();
+
+        // Mouse Parallax Effect
+        const heroContent = document.getElementById('hero-content');
+        const hero3d = document.getElementById('hero-3d');
+        const coordX = document.getElementById('coord-x');
+        const coordY = document.getElementById('coord-y');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 40;
+            const y = (window.innerHeight / 2 - e.pageY) / 40;
+
+            heroContent.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            hero3d.style.transform = `translateX(${-x * 1.5}px) translateY(${-y * 1.5}px) rotateY(${x}deg) rotateX(${-y}deg)`;
+
+            if (coordX && coordY) {
+                coordX.textContent = `COORD_X: ${(42 + (x/100)).toFixed(4)}`;
+                coordY.textContent = `COORD_Y: ${(12 + (y/100)).toFixed(4)}`;
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const floatingElements = document.querySelectorAll('.floating-element, .floating-element-slow');
+            floatingElements.forEach((el, index) => {
+                const speed = (index + 1) * 0.1;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+<script>
+
+
+</script>
+</body></html>
